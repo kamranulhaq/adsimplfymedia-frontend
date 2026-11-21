@@ -1,0 +1,134 @@
+/* AdSimplify Media — global styles, ported from the design's shared stylesheet. */
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#071A14;color:#F7F5EA;font-family:var(--font-sans),system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.skip{position:absolute;left:16px;top:-80px;z-index:100;background:#F2E94E;color:#0C2B22;padding:12px 18px;border-radius:999px;font-weight:600}
+.skip:focus{top:12px;color:#0C2B22}
+:focus-visible{outline:3px solid #F2E94E;outline-offset:3px}
+.onlight :focus-visible{outline-color:#14694B}
+html{scroll-behavior:smooth}
+a{color:inherit;text-decoration:none}
+a:hover{color:#F2E94E}
+.onlight a:hover{color:#14694B}
+.nl{position:relative}
+.nl::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:#F2E94E;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nl:hover::after{transform:scaleX(1)}
+.mag{transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;will-change:transform}
+.mag:hover{box-shadow:0 0 0 6px rgba(242,233,78,.18), 0 18px 50px rgba(242,233,78,.35);color:inherit}
+.spot{position:relative;overflow:hidden;transition:transform .25s ease-out, border-color .3s ease;transform-style:preserve-3d}
+.spot::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--sx,50%) var(--sy,0%), rgba(242,233,78,.24), transparent 62%);opacity:0;transition:opacity .35s ease;pointer-events:none}
+.spot:hover::before{opacity:1}
+.spot:hover{border-color:rgba(242,233,78,.65)}
+.pop{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.spot:hover .pop{transform:translateY(-8px) scale(1.05)}
+.go{transition:transform .35s cubic-bezier(.2,.8,.2,1);display:inline-block}
+.spot:hover .go{transform:translateX(8px)}
+.row{transition:padding-left .35s cubic-bezier(.2,.8,.2,1), background .35s ease}
+.row:hover{padding-left:22px;background:#EDEADB}
+.tile{position:relative;cursor:pointer}
+.tile .art{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.tile:hover .art{transform:scale(1.06)}
+.tile .tag{position:absolute;left:var(--sx,50%);top:var(--sy,50%);width:104px;height:104px;border-radius:50%;background:#F2E94E;color:#0C2B22;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;transform:translate(-50%,-50%) scale(0);transition:transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:3}
+.tile:hover .tag{transform:translate(-50%,-50%) scale(1)}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.14em;margin-bottom:-.14em}
+.w>span{display:inline-block;animation:wordUp 1s cubic-bezier(.2,.8,.2,1) both}
+.fade{animation:fadeUp 1s cubic-bezier(.2,.8,.2,1) .55s both}
+.fl1{animation:fl 7s ease-in-out infinite}
+.fl2{animation:fl 9s ease-in-out -3s infinite}
+.fl3{animation:fl 8s ease-in-out -5s infinite}
+.spin{animation:spin 22s linear infinite}
+.spinr{animation:spin 34s linear infinite reverse}
+.ping{animation:ping 2.8s cubic-bezier(.2,.6,.3,1) infinite}
+.ping2{animation:ping 2.8s cubic-bezier(.2,.6,.3,1) 1.4s infinite}
+.floor{animation:floor 2.4s linear infinite}
+.drift{animation:drift 16s ease-in-out infinite alternate}
+.mq{animation:mq 38s linear infinite}
+.mqwrap:hover .mq{animation-play-state:paused}
+.travel{animation:travel 4.5s cubic-bezier(.6,0,.4,1) infinite}
+.draw{stroke-dasharray:640;stroke-dashoffset:640;animation:draw 2.6s ease-out .8s forwards}
+.blink{animation:blink 1.6s steps(2) infinite}
+.js .rv{opacity:0}
+.js .rv.in{opacity:1;animation:rvIn .95s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d,0s)}
+@keyframes rvIn{from{opacity:0;transform:translateY(52px) scale(.97)} }
+@keyframes wordUp{from{transform:translateY(110%) rotate(6deg)} to{transform:none} }
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+@keyframes fl{0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)} }
+@keyframes spin{to{transform:rotate(360deg)} }
+@keyframes ping{0%{transform:scale(.4);opacity:.9} 100%{transform:scale(2.6);opacity:0} }
+@keyframes floor{to{background-position:0 64px, 0 0} }
+@keyframes drift{from{transform:translate(0,0) scale(1)} to{transform:translate(60px,40px) scale(1.15)} }
+@keyframes mq{to{transform:translateX(-50%)} }
+@keyframes travel{0%{left:0;opacity:0} 10%{opacity:1} 90%{opacity:1} 100%{left:100%;opacity:0} }
+@keyframes draw{to{stroke-dashoffset:0} }
+@keyframes blink{50%{opacity:.25} }
+@media (prefers-reduced-motion: reduce){
+.w>span,.fade,.fl1,.fl2,.fl3,.spin,.spinr,.ping,.ping2,.floor,.drift,.mq,.travel,.blink{animation:none}
+.draw{animation:none;stroke-dashoffset:0}
+.mag,.spot,.pop,.tile .art{transition:none}
+html{scroll-behavior:auto}
+}
+
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.plus{transition:transform .25s ease;display:inline-block}
+details[open] .plus{transform:rotate(45deg)}
+.grow{transform-origin:bottom;animation:grow 1.2s cubic-bezier(.2,.7,.2,1) .4s both}
+@keyframes grow{from{transform:scaleY(0)} to{transform:scaleY(1)} }
+.fld{transition:border-color .25s ease, box-shadow .25s ease}
+.fld:focus{outline:none;border-color:#14694B;box-shadow:0 0 0 4px rgba(126,224,176,.45)}
+.chip{transition:transform .25s ease}
+.chip:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion: reduce){ .grow{animation:none} }
+
+/* ---- Responsive: tablet and phone ---- */
+.nav-mobile{display:none}
+:root{--header-h:77px}
+.nav-mobile-cta{display:inline-flex}
+.menu-open body{overflow:hidden}
+.menu-open header{background:#071A14!important}
+@media (max-width: 480px){
+  .nav-mobile-cta{display:none}
+}
+@media (max-width: 900px){
+  .nav-desktop{display:none!important}
+  .nav-mobile{display:flex}
+}
+@media (max-width: 640px){
+  /* Desktop section rhythm (110–150px) is too airy on a phone */
+  main > section{padding-top:72px!important;padding-bottom:72px!important}
+  main > section#hero{padding-top:44px!important;padding-bottom:64px!important}
+  /* Home hero 3D art: leave room for the cards that pop toward the viewer */
+  .hero-art{width:min(84%,580px)!important}
+  .site-footer{padding-top:64px!important}
+  .ft-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:36px 20px!important}
+  .ft-brand{grid-column:1/-1}
+  .ft-grid a{min-height:44px;display:flex;align-items:center;padding:2px 0!important;line-height:1.3}
+}
+
+/* ---- Futuristic cursor (fine pointers only; see components/Cursor.tsx) ---- */
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;opacity:0;will-change:transform}
+.cursor-on .cur-dot,.cursor-on .cur-ring{opacity:1}
+.cursor-on.cursor-hidden .cur-dot,.cursor-on.cursor-hidden .cur-ring{opacity:0}
+.has-cursor,.has-cursor *{cursor:none!important}
+.has-cursor input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),.has-cursor textarea{cursor:text!important}
+.cur-dot::before{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#F2E94E;box-shadow:0 0 10px 2px rgba(242,233,78,.75),0 0 28px rgba(242,233,78,.35);transition:transform .2s cubic-bezier(.2,.8,.2,1),background .25s ease,box-shadow .25s ease}
+.cur-hud{position:absolute;left:-32px;top:-32px;width:64px;height:64px;overflow:visible;transform:scale(.62);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cur-arc{fill:rgba(126,224,176,0);stroke:#7EE0B0;stroke-width:1.5;stroke-dasharray:96 12 4 12;transform-origin:32px 32px;animation:spin 6s linear infinite;transition:fill .3s ease,stroke .3s ease}
+.cur-ticks{stroke:#7EE0B0;stroke-width:2;stroke-linecap:round;opacity:.85;transform-origin:32px 32px;transition:transform .35s cubic-bezier(.2,.8,.2,1),stroke .3s ease}
+/* Hovering something clickable: ring locks on, ticks swing to a diagonal reticle */
+.cursor-hover .cur-hud{transform:scale(1.05)}
+.cursor-hover .cur-arc{fill:rgba(242,233,78,.1);stroke:#F2E94E}
+.cursor-hover .cur-ticks{transform:rotate(45deg) scale(.82);stroke:#F2E94E}
+.cursor-hover .cur-dot::before{transform:scale(.5)}
+/* Press */
+.cursor-down .cur-hud{transform:scale(.45)}
+.cursor-down.cursor-hover .cur-hud{transform:scale(.8)}
+.cursor-down .cur-dot::before{transform:scale(1.6)}
+/* On ivory/citrus sections: Deep Green, per the brand rule (citrus is for dark backgrounds) */
+.cursor-light .cur-dot::before{background:#14694B;box-shadow:0 0 0 2px rgba(247,245,234,.8),0 0 14px rgba(20,105,75,.35)}
+.cursor-light .cur-arc,.cursor-light .cur-ticks{stroke:#14694B}
+.cursor-light.cursor-hover .cur-arc{fill:rgba(20,105,75,.1);stroke:#0C2B22}
+.cursor-light.cursor-hover .cur-ticks{stroke:#0C2B22}
+@media (prefers-reduced-motion: reduce){ .cur-arc{animation:none} }
+.cursor-hover.cursor-bright .cur-arc{fill:rgba(12,43,34,.08);stroke:#0C2B22}
+.cursor-hover.cursor-bright .cur-ticks{stroke:#0C2B22}
+.cursor-hover.cursor-bright .cur-dot::before{background:#0C2B22;box-shadow:none}
