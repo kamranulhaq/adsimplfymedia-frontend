@@ -6,6 +6,9 @@ import { breadcrumbJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 
 const path = "/about";
 
+
+
+
 export async function generateMetadata(): Promise<Metadata> {
   const { title, description } = (await getContent()).seo.about;
   return pageMetadata({ title, description, path });
