@@ -71,16 +71,26 @@ const API = (process.env.CONTENT_API_URL || process.env.NEXT_PUBLIC_API_URL || "
 export async function getContent(): Promise<Content> {
   "use cache";
   cacheTag("content");
-  cacheLife("hours"); // safety net; saves in the admin revalidate immediately
+  // Background refresh every 15 min and never expires; saves in the admin revalidate immediately.
+  cacheLife("default");
   try {
-    const res = await fetch(`${API}/api/content`, { signal: AbortSignal.timeout(5000) });
+    // Generous timeout: a sleeping API host (e.g. Render free plan) can take ~30-50 s to wake.
+    const res = await fetch(`${API}/api/content`, { signal: AbortSignal.timeout(45_000) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const { content } = (await res.json()) as { content: Partial<Content> };
     // Any missing section falls back to the default copy.
     return { ...defaultContent, ...content };
   } catch (err) {
-    console.warn(`[content] API unavailable (${(err as Error).message}); using built-in defaults.`);
-    return defaultContent;
+    const message = `[content] API unavailable (${(err as Error).message})`;
+    // Local development without the backend: show the built-in copy.
+    if (process.env.NODE_ENV === "development") {
+      console.warn(`${message}; using built-in defaults.`);
+      return defaultContent;
+    }
+    // Production: throw so Next.js keeps serving the last good content instead of
+    // caching the [PLACEHOLDER] defaults over it. If this happens during a build,
+    // the build fails and the previous deployment stays live.
+    throw new Error(message);
   }
 }
 
