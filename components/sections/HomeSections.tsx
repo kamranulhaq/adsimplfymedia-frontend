@@ -61,7 +61,7 @@ export default async function HomeSections() {
         <div className="rv" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(440px, 100%), 1fr))", gap: "40px 80px", alignItems: "end" }}>
           <h2 style={{ margin: "0", fontFamily: "var(--font-display), sans-serif", fontWeight: "800", fontSize: "clamp(36px, 4.8vw, 70px)", lineHeight: "1.02", letterSpacing: "-0.045em", textWrap: "balance" }}>{"Good Marketing Shouldn't Be "}<span style={{ color: "#7EE0B0" }}>Complicated.</span></h2>
           <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-            <p style={{ margin: "0", fontSize: "19px", lineHeight: "1.65", color: "#D5E5DD" }}>{"Most brands don't need more tools, more dashboards or more jargon. They need one clear plan and a team that carries it through. AdSimplify Media brings strategy, creativity, technology and performance under one roof, so every rupee and every post works toward the same goal."}</p>
+            <p style={{ margin: "0", fontSize: "19px", lineHeight: "1.65", color: "#D5E5DD" }}>{"Most brands don't need more tools, more dashboards or complicated words. They need one clear plan and a team that carries it through. AdsSimplify Media brings strategy, creativity, technology and performance together to help every campaign, every rupee and every piece of content work towards meaningful business growth."}</p>
             <a href="#process" style={{ fontWeight: "600", fontSize: "16px", color: "#F2E94E", padding: "12px 0", alignSelf: "flex-start" }}>See how we work →</a>
           </div>
         </div>
@@ -78,19 +78,19 @@ export default async function HomeSections() {
               <div className="pop" style={{ width: "72px", height: "72px", borderRadius: "50%", background: "#071A14", border: "1px solid #7EE0B0", color: "#7EE0B0", display: "flex", alignItems: "center", justifyContent: "center" }}><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M12 3 L14.5 9.5 L21 12 L14.5 14.5 L12 21 L9.5 14.5 L3 12 L9.5 9.5Z"></path></svg></div>
               <div style={{ fontFamily: "var(--font-mono), monospace", fontSize: "12px", letterSpacing: "0.14em", color: "#A9C9BC" }}>02</div>
               <h3 style={{ margin: "0", fontFamily: "var(--font-display), sans-serif", fontWeight: "700", fontSize: "28px", letterSpacing: "-0.03em" }}>Creativity</h3>
-              <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#D5E5DD" }}>Ideas, stories and visuals people stop for, built around one message your audience remembers.</p>
+              <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#D5E5DD" }}>Ideas, stories and visuals that capture attention and give your brand a message worth remembering.</p>
             </div>
             <div className="rv spot" data-spot="" style={{ "--d": ".2s", background: "#0C2B22", border: "1px solid rgba(126,224,176,0.2)", borderRadius: "26px", padding: "26px", display: "flex", flexDirection: "column", gap: "16px" }}>
               <div className="pop" style={{ width: "72px", height: "72px", borderRadius: "50%", background: "#071A14", border: "1px solid #F2E94E", color: "#F2E94E", display: "flex", alignItems: "center", justifyContent: "center" }}><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M8 7 L3 12 L8 17 M16 7 L21 12 L16 17 M13.5 4 L10.5 20"></path></svg></div>
               <div style={{ fontFamily: "var(--font-mono), monospace", fontSize: "12px", letterSpacing: "0.14em", color: "#A9C9BC" }}>03</div>
               <h3 style={{ margin: "0", fontFamily: "var(--font-display), sans-serif", fontWeight: "700", fontSize: "28px", letterSpacing: "-0.03em" }}>Technology</h3>
-              <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#D5E5DD" }}>Fast websites, clean tracking and WhatsApp automation, so nothing your marketing earns gets lost.</p>
+              <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#D5E5DD" }}> Fast websites, reliable tracking and WhatsApp automation that help turn marketing activity into real business opportunities. </p>
             </div>
             <div className="rv spot" data-spot="" style={{ "--d": ".3s", background: "#0C2B22", border: "1px solid rgba(126,224,176,0.2)", borderRadius: "26px", padding: "26px", display: "flex", flexDirection: "column", gap: "16px" }}>
               <div className="pop" style={{ width: "72px", height: "72px", borderRadius: "50%", background: "#F2E94E", color: "#0C2B22", display: "flex", alignItems: "center", justifyContent: "center" }}><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M3 20 H21 M5 16 L10 11 L14 14 L20 6 M15 6 H20 V11"></path></svg></div>
               <div style={{ fontFamily: "var(--font-mono), monospace", fontSize: "12px", letterSpacing: "0.14em", color: "#A9C9BC" }}>04</div>
               <h3 style={{ margin: "0", fontFamily: "var(--font-display), sans-serif", fontWeight: "700", fontSize: "28px", letterSpacing: "-0.03em" }}>Performance</h3>
-              <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#D5E5DD" }}>We measure what matters, test what could work better and put budget behind what does.</p>
+              <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#D5E5DD" }}> We track results, test new ideas and improve campaigns to get better results from your marketing budget. </p>
             </div>
           </div>
         </div>
