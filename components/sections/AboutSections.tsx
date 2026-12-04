@@ -29,11 +29,19 @@ export default function AboutSections() {
         </div>
         <div className="rv" style={{ "--d": ".1s", display: "flex", flexDirection: "column", gap: "20px" }}>
           <div style={{ border: "2px dashed #14694B", borderRadius: "22px", padding: "26px", display: "flex", flexDirection: "column", gap: "12px" }}>
-            <span style={{ fontFamily: "var(--font-mono), monospace", fontSize: "12px", letterSpacing: "0.14em", color: "#14694B" }}>PLACEHOLDER — REPLACE WITH YOUR REAL STORY</span>
-            <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.65", color: "#263A31" }}>[YOUR FOUNDING STORY — when AdSimplify Media began, who started it, and the problem you saw businesses struggling with.]</p>
-            <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.65", color: "#263A31" }}>[WHERE YOU ARE TODAY — your team, the kinds of businesses you work with, and what you are building next.]</p>
+            <span style={{ fontFamily: "var(--font-mono), monospace", fontSize: "12px", letterSpacing: "0.14em", color: "#14694B" }}></span>
+            <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.65", color: "#263A31" }}>"We started AdsSimplify Media with a simple belief: growing a business online shouldn't be complicated.
+
+Too often, businesses have to manage different people for advertising, creative work, websites and digital marketing — without a clear strategy connecting it all.
+
+We wanted to bring these pieces together under one roof. A team that understands your business, creates with purpose and focuses on results that matter.
+
+Today, AdsSimplify Media helps businesses build a stronger digital presence through strategic advertising, creative storytelling and modern digital solutions.
+
+Our goal is simple: make digital growth clearer, smarter and more effective for every business we work with."</p>
+            <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.65", color: "#263A31" }}>[]</p>
           </div>
-          <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.65", color: "#263A31" }}>What we can already say: marketing has become harder to follow than it needs to be. Our job is to take that complexity away, so a business owner always knows what is being done, why, and what it is meant to achieve.</p>
+          <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.65", color: "#263A31" }}></p>
         </div>
       </div>
     </section>
