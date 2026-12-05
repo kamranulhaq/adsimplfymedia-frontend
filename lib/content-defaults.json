@@ -361,7 +361,7 @@
         "imageAlt": "",
         "cat": "Personal Branding",
         "kind": "FOUNDER CONTENT",
-        "line": "[FOUNDER NAME]",
+        "line": ["Founder Content"],
         "bg": "#7EE0B0",
         "fg": "#0C2B22",
         "h": 460
