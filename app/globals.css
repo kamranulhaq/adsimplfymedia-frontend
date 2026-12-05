@@ -75,6 +75,20 @@ details[open] .plus{transform:rotate(45deg)}
 @keyframes grow{from{transform:scaleY(0)} to{transform:scaleY(1)} }
 .fld{transition:border-color .25s ease, box-shadow .25s ease}
 .fld:focus{outline:none;border-color:#14694B;box-shadow:0 0 0 4px rgba(126,224,176,.45)}
+/* Dropdowns: own chevron with breathing room instead of the browser's edge-hugging arrow */
+select.fld{-webkit-appearance:none;appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230C2B22' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 20px center;background-size:14px}
+/* Styled open list where the browser supports it (Chrome/Edge 135+); others keep their native list */
+@supports (appearance:base-select){
+  select.fld,select.fld::picker(select){appearance:base-select}
+  select.fld::picker-icon{display:none}
+  select.fld::picker(select){margin-top:8px;padding:6px;border:1px solid #D9D5C3;border-radius:16px;background:#FFFFFF;box-shadow:0 24px 50px rgba(12,43,34,.22)}
+  select.fld option{padding:11px 14px;border-radius:10px;color:#0C2B22;font-size:15px;transition:background-color .15s ease}
+  select.fld option::checkmark{display:none}
+  select.fld option:hover,select.fld option:focus-visible{outline:none;background:#EEF8F1}
+  select.fld option:checked{background:#7EE0B0;font-weight:600}
+  select.fld option:first-child{color:#6B6F66}
+  .has-cursor select.fld option{cursor:pointer!important}
+}
 .chip{transition:transform .25s ease}
 .chip:hover{transform:translateY(-3px)}
 @media (prefers-reduced-motion: reduce){ .grow{animation:none} }

@@ -6,7 +6,9 @@ import { site } from "@/lib/site";
 type Field = "name" | "email" | "phone" | "company" | "service" | "budget" | "details";
 type Errors = Partial<Record<Field, string>>;
 
-const fld: CSSProperties = { fontFamily: "var(--font-sans), sans-serif", fontSize: "16px", color: "#0C2B22", background: "#FFFFFF", border: "1px solid #B9B5A3", borderRadius: "14px", padding: "14px 16px", minHeight: "52px", boxSizing: "border-box", width: "100%" };
+const fld: CSSProperties = { fontFamily: "var(--font-sans), sans-serif", fontSize: "16px", color: "#0C2B22", backgroundColor: "#FFFFFF", border: "1px solid #B9B5A3", borderRadius: "14px", padding: "14px 16px", minHeight: "52px", boxSizing: "border-box", width: "100%" };
+// Room on the right for the custom arrow (drawn in globals.css).
+const sel: CSSProperties = { ...fld, paddingRight: "52px" };
 const lbl: CSSProperties = { fontWeight: 600, fontSize: "14px" };
 const cell: CSSProperties = { display: "flex", flexDirection: "column", gap: "8px" };
 const errStyle: CSSProperties = { margin: 0, fontSize: "14px", color: "#B3261E", minHeight: "18px" };
@@ -94,7 +96,7 @@ export default function ContactForm({ services, budgets, responseTime, whatsappD
         </div>
         <div style={cell}>
           <label htmlFor="service" style={lbl}>Service required</label>
-          <select className="fld" id="service" name="service" defaultValue="" aria-invalid={!!err.service} aria-describedby="service-err" style={fld}>
+          <select className="fld" id="service" name="service" defaultValue="" aria-invalid={!!err.service} aria-describedby="service-err" style={sel}>
             <option value="">Select a service</option>
             {services.map((s) => (
               <option key={s}>{s}</option>
@@ -105,7 +107,7 @@ export default function ContactForm({ services, budgets, responseTime, whatsappD
         </div>
         <div style={cell}>
           <label htmlFor="budget" style={lbl}>Estimated budget</label>
-          <select className="fld" id="budget" name="budget" defaultValue="" aria-describedby="budget-err" style={fld}>
+          <select className="fld" id="budget" name="budget" defaultValue="" aria-describedby="budget-err" style={sel}>
             <option value="">Select a range</option>
             {budgets.map((b) => (
               <option key={b}>{b}</option>
